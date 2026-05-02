@@ -1,0 +1,830 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Angela Mayara – Designer de Sobrancelhas | Goiânia</title>
+  <meta name="description" content="Angela Mayara, especialista em design de sobrancelhas em Goiânia. Agende já pelo WhatsApp: (62) 98343-0409.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --rose: #c0607a;
+      --rose-dark: #9b3a5a;
+      --rose-deep: #7a3050;
+      --rose-light: #f9e8ef;
+      --rose-mid: #fdf3f7;
+      --text: #3a2a2a;
+      --text-soft: #5a3a4a;
+      --text-muted: #b07080;
+      --border: rgba(200,120,150,0.2);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Lato', sans-serif;
+      color: var(--text);
+      background: #fff;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ── CURSOR PERSONALIZADO ── */
+    .cursor-dot {
+      width: 8px; height: 8px;
+      background: var(--rose);
+      border-radius: 50%;
+      position: fixed;
+      pointer-events: none;
+      z-index: 9999;
+      transform: translate(-50%, -50%);
+      transition: transform 0.1s, opacity 0.3s;
+    }
+    .cursor-ring {
+      width: 32px; height: 32px;
+      border: 1.5px solid rgba(192,96,122,0.5);
+      border-radius: 50%;
+      position: fixed;
+      pointer-events: none;
+      z-index: 9998;
+      transform: translate(-50%, -50%);
+      transition: all 0.18s ease;
+    }
+    a:hover ~ .cursor-ring,
+    button:hover ~ .cursor-ring { transform: translate(-50%,-50%) scale(1.6); }
+
+    /* ── PARTÍCULAS ── */
+    .particles {
+      position: absolute; inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+    .particle {
+      position: absolute;
+      width: 4px; height: 4px;
+      border-radius: 50%;
+      background: rgba(192,96,122,0.3);
+      animation: float-up linear infinite;
+    }
+    @keyframes float-up {
+      0%   { transform: translateY(100%) scale(0); opacity: 0; }
+      10%  { opacity: 1; }
+      90%  { opacity: 0.6; }
+      100% { transform: translateY(-120px) scale(1.5); opacity: 0; }
+    }
+
+    /* ── HERO ── */
+    .hero {
+      background: linear-gradient(160deg, #f9e8ef 0%, #fdf3f7 55%, #fce4ee 100%);
+      padding: 6rem 2rem 5rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute; top: -80px; right: -80px;
+      width: 320px; height: 320px;
+      border-radius: 50%;
+      background: rgba(220,130,160,0.15);
+      animation: pulse-circle 6s ease-in-out infinite;
+    }
+    .hero::after {
+      content: '';
+      position: absolute; bottom: -60px; left: -60px;
+      width: 220px; height: 220px;
+      border-radius: 50%;
+      background: rgba(220,130,160,0.1);
+      animation: pulse-circle 8s ease-in-out infinite reverse;
+    }
+    @keyframes pulse-circle {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50%       { transform: scale(1.15); opacity: 0.7; }
+    }
+
+    .logo-mark {
+      font-size: 2rem;
+      color: var(--rose);
+      margin-bottom: 1rem;
+      letter-spacing: 0.4em;
+      animation: fade-down 0.8s ease both;
+      display: inline-block;
+    }
+    .logo-mark span {
+      display: inline-block;
+      animation: spin-sparkle 6s linear infinite;
+    }
+    @keyframes spin-sparkle {
+      0%   { transform: rotate(0deg) scale(1); }
+      50%  { transform: rotate(180deg) scale(1.2); }
+      100% { transform: rotate(360deg) scale(1); }
+    }
+
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      font-weight: 500;
+      color: var(--rose-deep);
+      line-height: 1.25;
+      animation: fade-down 0.9s 0.1s ease both;
+    }
+    .hero h1 em {
+      font-style: italic;
+      color: var(--rose);
+      display: block;
+      animation: fade-down 1s 0.2s ease both;
+    }
+    .hero .subtitle {
+      font-size: 0.78rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-top: 0.5rem;
+      font-weight: 300;
+      animation: fade-down 1s 0.3s ease both;
+    }
+    .badge-open {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #e8f5e9;
+      color: #2e7d32;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 6px 20px;
+      border-radius: 30px;
+      letter-spacing: 0.08em;
+      margin-top: 1.6rem;
+      text-transform: uppercase;
+      animation: fade-down 1s 0.4s ease both;
+    }
+    .badge-open::before {
+      content: '●';
+      font-size: 0.5rem;
+      animation: blink 1.4s ease-in-out infinite;
+    }
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50%       { opacity: 0.3; }
+    }
+
+    /* ── SCROLL REVEAL ── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(36px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .reveal-left {
+      opacity: 0;
+      transform: translateX(-36px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal-left.visible {
+      opacity: 1;
+      transform: translateX(0);
+    }
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+    .reveal-delay-4 { transition-delay: 0.4s; }
+    .reveal-delay-5 { transition-delay: 0.5s; }
+    .reveal-delay-6 { transition-delay: 0.6s; }
+
+    @keyframes fade-down {
+      from { opacity: 0; transform: translateY(-20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── NAV ── */
+    nav {
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      padding: 1.2rem 2rem;
+      border-bottom: 0.5px solid var(--border);
+      background: rgba(255,255,255,0.92);
+      backdrop-filter: blur(10px);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      transition: box-shadow 0.3s;
+    }
+    nav.scrolled {
+      box-shadow: 0 4px 24px rgba(192,96,122,0.08);
+    }
+    nav a {
+      font-size: 0.78rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-soft);
+      text-decoration: none;
+      font-weight: 700;
+      transition: color 0.25s;
+      position: relative;
+      padding-bottom: 2px;
+    }
+    nav a::after {
+      content: '';
+      position: absolute;
+      bottom: -2px; left: 0;
+      width: 0; height: 1.5px;
+      background: var(--rose);
+      transition: width 0.25s ease;
+    }
+    nav a:hover { color: var(--rose-dark); }
+    nav a:hover::after { width: 100%; }
+
+    /* ── SECTION ── */
+    section {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 5rem 2rem;
+    }
+    section + section {
+      border-top: 0.5px solid var(--border);
+    }
+    .section-label {
+      font-size: 0.72rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--rose);
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+    h2.section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.5rem, 3vw, 2.2rem);
+      font-weight: 500;
+      color: var(--rose-deep);
+      margin-bottom: 1.8rem;
+    }
+
+    /* ── SOBRE ── */
+    .about-text {
+      font-size: 1rem;
+      line-height: 1.9;
+      color: var(--text-soft);
+      max-width: 580px;
+    }
+    .about-accent {
+      display: inline-block;
+      width: 40px; height: 2px;
+      background: linear-gradient(90deg, var(--rose), transparent);
+      margin-bottom: 1.5rem;
+      border-radius: 2px;
+    }
+
+    /* ── SERVIÇOS ── */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 1rem;
+    }
+    .service-card {
+      background: var(--rose-light);
+      border: 0.5px solid var(--border);
+      border-radius: 18px;
+      padding: 1.8rem 1.2rem;
+      text-align: center;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+    }
+    .service-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(192,96,122,0.07), transparent);
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+    .service-card:hover {
+      transform: translateY(-6px) scale(1.02);
+      box-shadow: 0 16px 40px rgba(192,96,122,0.18);
+      background: #fff;
+    }
+    .service-card:hover::before { opacity: 1; }
+    .service-card:active { transform: translateY(-2px) scale(0.98); }
+
+    /* Ripple effect */
+    .ripple {
+      position: absolute;
+      border-radius: 50%;
+      background: rgba(192,96,122,0.25);
+      transform: scale(0);
+      animation: ripple-anim 0.55s linear;
+      pointer-events: none;
+    }
+    @keyframes ripple-anim {
+      to { transform: scale(4); opacity: 0; }
+    }
+
+    .service-card .svc-icon {
+      font-size: 2rem;
+      display: block;
+      margin-bottom: 0.7rem;
+      transition: transform 0.35s ease;
+    }
+    .service-card:hover .svc-icon { transform: scale(1.25) rotate(-5deg); }
+    .service-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1rem;
+      font-weight: 500;
+      color: var(--rose-deep);
+      margin-bottom: 0.4rem;
+    }
+    .service-card p {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      line-height: 1.55;
+    }
+
+    /* ── CONTATO ── */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+    }
+    .contact-card {
+      background: #fff8fa;
+      border: 0.5px solid var(--border);
+      border-radius: 16px;
+      padding: 1.3rem 1.5rem;
+      display: flex;
+      gap: 1rem;
+      align-items: flex-start;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .contact-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 10px 30px rgba(192,96,122,0.12);
+    }
+    .contact-icon {
+      font-size: 1.5rem;
+      flex-shrink: 0;
+      transition: transform 0.35s ease;
+    }
+    .contact-card:hover .contact-icon { transform: scale(1.2) rotate(5deg); }
+    .contact-card strong {
+      display: block;
+      font-size: 0.72rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--rose);
+      font-weight: 700;
+      margin-bottom: 5px;
+    }
+    .contact-card p, .contact-card a {
+      font-size: 0.9rem;
+      color: var(--text-soft);
+      line-height: 1.65;
+      text-decoration: none;
+    }
+    .contact-card a:hover { color: var(--rose-dark); text-decoration: underline; }
+
+    /* ── CTA BAND ── */
+    .cta-band {
+      background: linear-gradient(135deg, #c0607a 0%, #9b3a5a 100%);
+      text-align: center;
+      padding: 5rem 2rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .cta-band::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse at 30% 50%, rgba(255,255,255,0.1) 0%, transparent 60%);
+      pointer-events: none;
+    }
+    .cta-band .cta-inner {
+      position: relative; z-index: 1;
+    }
+    .cta-band h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.5rem, 3vw, 2.2rem);
+      color: #fff;
+      font-weight: 500;
+      margin-bottom: 0.6rem;
+    }
+    .cta-band p {
+      font-size: 1rem;
+      color: rgba(255,255,255,0.85);
+      font-style: italic;
+      margin-bottom: 2rem;
+      max-width: 440px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .btn {
+      display: inline-block;
+      font-family: 'Lato', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 0.9rem 2.4rem;
+      border-radius: 40px;
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 0.2s ease, opacity 0.2s ease, box-shadow 0.2s ease;
+      margin: 0.5rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .btn::after {
+      content: '';
+      position: absolute; inset: 0;
+      background: rgba(255,255,255,0.15);
+      opacity: 0;
+      transition: opacity 0.2s;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn:hover::after { opacity: 1; }
+    .btn:active { transform: translateY(0) scale(0.97); }
+    .btn-white {
+      background: #fff;
+      color: var(--rose-dark);
+      box-shadow: 0 4px 18px rgba(0,0,0,0.12);
+    }
+    .btn-white:hover { box-shadow: 0 8px 30px rgba(0,0,0,0.18); }
+    .btn-outline {
+      background: transparent;
+      color: #fff;
+      border: 1.5px solid rgba(255,255,255,0.65);
+    }
+
+    /* ── PROGRESS BAR NO TOPO ── */
+    .progress-bar {
+      position: fixed;
+      top: 0; left: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--rose), var(--rose-dark));
+      z-index: 9999;
+      width: 0%;
+      transition: width 0.1s;
+      border-radius: 0 2px 2px 0;
+    }
+
+    /* ── BACK TO TOP ── */
+    .back-top {
+      position: fixed;
+      bottom: 2rem; right: 2rem;
+      width: 44px; height: 44px;
+      background: var(--rose);
+      color: #fff;
+      border: none;
+      border-radius: 50%;
+      font-size: 1.2rem;
+      cursor: pointer;
+      z-index: 200;
+      box-shadow: 0 4px 16px rgba(192,96,122,0.35);
+      display: flex; align-items: center; justify-content: center;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.3s, transform 0.3s, background 0.2s;
+    }
+    .back-top.show { opacity: 1; transform: translateY(0); }
+    .back-top:hover { background: var(--rose-dark); transform: translateY(-3px); }
+
+    /* ── FOOTER ── */
+    footer {
+      text-align: center;
+      padding: 3rem 2rem;
+      background: #fdf3f7;
+      border-top: 0.5px solid var(--border);
+    }
+    footer .footer-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.15rem;
+      color: var(--rose-deep);
+      font-weight: 500;
+      margin-bottom: 0.4rem;
+    }
+    footer p {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      line-height: 1.85;
+    }
+    .divider-ornament {
+      text-align: center;
+      color: var(--rose);
+      letter-spacing: 0.5em;
+      font-size: 0.75rem;
+      margin: 2rem 0;
+      animation: shimmer 3s ease-in-out infinite;
+    }
+    @keyframes shimmer {
+      0%, 100% { opacity: 1; }
+      50%       { opacity: 0.4; }
+    }
+
+    /* ── TOAST ── */
+    .toast {
+      position: fixed;
+      bottom: 5rem; left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--rose-deep);
+      color: #fff;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 0.7rem 1.8rem;
+      border-radius: 30px;
+      z-index: 999;
+      opacity: 0;
+      transition: opacity 0.3s, transform 0.3s;
+      pointer-events: none;
+      letter-spacing: 0.05em;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    /* ── MOBILE ── */
+    @media (max-width: 600px) {
+      nav { gap: 1rem; }
+      .services-grid { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- BARRA DE PROGRESSO -->
+  <div class="progress-bar" id="progressBar"></div>
+
+  <!-- CURSOR -->
+  <div class="cursor-dot" id="cursorDot"></div>
+  <div class="cursor-ring" id="cursorRing"></div>
+
+  <!-- TOAST -->
+  <div class="toast" id="toast"></div>
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="particles" id="particles"></div>
+    <div class="logo-mark">✦ <span>✦</span> ✦</div>
+    <h1>Angela Mayara<em>Designer de Sobrancelhas</em></h1>
+    <p class="subtitle">Salão de Sobrancelhas · Goiânia – GO</p>
+    <span class="badge-open">Aberto agora · Fecha às 18h</span>
+  </header>
+
+  <!-- NAV -->
+  <nav id="mainNav">
+    <a href="#sobre">Sobre</a>
+    <a href="#servicos">Serviços</a>
+    <a href="#contato">Contato</a>
+    <a href="https://wa.me/5562983430409" target="_blank">Agendar</a>
+  </nav>
+
+  <!-- SOBRE -->
+  <section id="sobre">
+    <div class="reveal">
+      <p class="section-label">Quem somos</p>
+      <h2 class="section-title">Arte que realça sua beleza</h2>
+    </div>
+    <div class="about-accent reveal reveal-delay-1"></div>
+    <p class="about-text reveal reveal-delay-2">
+      Angela Mayara é especialista em design de sobrancelhas, dedicada a realçar a beleza natural de cada cliente com técnica, cuidado e sensibilidade. Localizada no Setor Norte Ferroviário, em Goiânia, o estúdio oferece um ambiente aconchegante e profissional para que você se sinta especial do início ao fim do atendimento.
+    </p>
+  </section>
+
+  <!-- SERVIÇOS -->
+  <section id="servicos">
+    <div class="reveal">
+      <p class="section-label">O que fazemos</p>
+      <h2 class="section-title">Nossos serviços</h2>
+    </div>
+    <div class="services-grid">
+      <div class="service-card reveal reveal-delay-1" onclick="showToast('✦ Design de Sobrancelha — personalizado pra você!','Design de Sobrancelha')">
+        <span class="svc-icon">✦</span>
+        <h3>Design de Sobrancelha</h3>
+        <p>Modelagem personalizada para valorizar seu rosto.</p>
+      </div>
+      <div class="service-card reveal reveal-delay-2" onclick="showToast('🌿 Henna — coloração natural duradoura!','Henna')">
+        <span class="svc-icon">🌿</span>
+        <h3>Henna</h3>
+        <p>Coloração natural com duração de até 3 semanas.</p>
+      </div>
+      <div class="service-card reveal reveal-delay-3" onclick="showToast('🖌️ Micropigmentação — resultado incrível!','Micropigmentação')">
+        <span class="svc-icon">🖌️</span>
+        <h3>Micropigmentação</h3>
+        <p>Sobrancelhas perfeitas com resultado duradouro.</p>
+      </div>
+      <div class="service-card reveal reveal-delay-4" onclick="showToast('✨ Brow Lamination — fios perfeitos!','Brow Lamination')">
+        <span class="svc-icon">✨</span>
+        <h3>Brow Lamination</h3>
+        <p>Fios alinhados e volumosos, efeito natural incrível.</p>
+      </div>
+      <div class="service-card reveal reveal-delay-5" onclick="showToast('🧵 Remoção a Linha — precisão total!','Remoção a Linha')">
+        <span class="svc-icon">🧵</span>
+        <h3>Remoção a Linha</h3>
+        <p>Técnica precisa para fios indesejados.</p>
+      </div>
+      <div class="service-card reveal reveal-delay-6" onclick="showToast('🌸 Depilação — cuidado com sua pele!','Depilação')">
+        <span class="svc-icon">🌸</span>
+        <h3>Depilação</h3>
+        <p>Tratamento cuidadoso para sua pele.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTATO -->
+  <section id="contato">
+    <div class="reveal">
+      <p class="section-label">Fale conosco</p>
+      <h2 class="section-title">Localização &amp; contato</h2>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-card reveal reveal-delay-1">
+        <span class="contact-icon">📍</span>
+        <div>
+          <strong>Endereço</strong>
+          <p>R. 303, Quadra 164-B Lote 3<br>Setor Norte Ferroviário<br>Goiânia – GO, 74063-400</p>
+        </div>
+      </div>
+      <div class="contact-card reveal reveal-delay-2">
+        <span class="contact-icon">📞</span>
+        <div>
+          <strong>WhatsApp</strong>
+          <a href="https://wa.me/5562983430409">(62) 98343-0409</a>
+        </div>
+      </div>
+      <div class="contact-card reveal reveal-delay-3">
+        <span class="contact-icon">🕐</span>
+        <div>
+          <strong>Horário</strong>
+          <p>Aberto · Fecha às 18:00</p>
+        </div>
+      </div>
+      <div class="contact-card reveal reveal-delay-4">
+        <span class="contact-icon">🗺️</span>
+        <div>
+          <strong>Google Maps</strong>
+          <a href="https://maps.google.com/?q=R.+303+Quadra+164-B+Lote+3+Setor+Norte+Ferroviario+Goiania+GO" target="_blank">Ver no mapa</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA BAND -->
+  <div class="cta-band">
+    <div class="cta-inner reveal">
+      <h2>Pronta para realçar sua beleza?</h2>
+      <p>Agende seu horário agora mesmo e descubra o poder de uma sobrancelha bem desenhada.</p>
+      <a class="btn btn-white" href="https://wa.me/5562983430409" target="_blank">Agendar pelo WhatsApp</a>
+      <a class="btn btn-outline" href="https://maps.google.com/?q=R.+303+Quadra+164-B+Lote+3+Setor+Norte+Ferroviario+Goiania+GO" target="_blank">Como chegar</a>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <p class="footer-name">Angela Mayara · Designer de Sobrancelhas</p>
+    <p>
+      R. 303, Quadra 164-B Lote 3 · Setor Norte Ferroviário · Goiânia – GO<br>
+      (62) 98343-0409 · Fecha às 18h
+    </p>
+    <div class="divider-ornament">✦ ✦ ✦</div>
+    <p style="font-size:0.7rem">© 2025 Angela Mayara Designer de Sobrancelhas</p>
+  </footer>
+
+  <!-- BOTÃO VOLTAR AO TOPO -->
+  <button class="back-top" id="backTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+  <script>
+    /* ── CURSOR ── */
+    const dot  = document.getElementById('cursorDot');
+    const ring = document.getElementById('cursorRing');
+    let mouseX = 0, mouseY = 0;
+    let ringX = 0, ringY = 0;
+
+    document.addEventListener('mousemove', e => {
+      mouseX = e.clientX; mouseY = e.clientY;
+      dot.style.left  = mouseX + 'px';
+      dot.style.top   = mouseY + 'px';
+    });
+    (function animateRing() {
+      ringX += (mouseX - ringX) * 0.14;
+      ringY += (mouseY - ringY) * 0.14;
+      ring.style.left = ringX + 'px';
+      ring.style.top  = ringY + 'px';
+      requestAnimationFrame(animateRing);
+    })();
+
+    /* ── PROGRESS BAR ── */
+    const bar = document.getElementById('progressBar');
+    window.addEventListener('scroll', () => {
+      const pct = (window.scrollY / (document.body.scrollHeight - window.innerHeight)) * 100;
+      bar.style.width = pct + '%';
+    });
+
+    /* ── NAV SCROLL SHADOW ── */
+    const nav = document.getElementById('mainNav');
+    window.addEventListener('scroll', () => {
+      nav.classList.toggle('scrolled', window.scrollY > 60);
+    });
+
+    /* ── BACK TO TOP ── */
+    const backTop = document.getElementById('backTop');
+    window.addEventListener('scroll', () => {
+      backTop.classList.toggle('show', window.scrollY > 400);
+    });
+
+    /* ── SCROLL REVEAL (IntersectionObserver) ── */
+    const revealEls = document.querySelectorAll('.reveal, .reveal-left');
+    const observer  = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15 });
+    revealEls.forEach(el => observer.observe(el));
+
+    /* ── RIPPLE NOS CARDS ── */
+    document.querySelectorAll('.service-card').forEach(card => {
+      card.addEventListener('click', function(e) {
+        const rect = card.getBoundingClientRect();
+        const ripple = document.createElement('span');
+        ripple.classList.add('ripple');
+        const size = Math.max(card.offsetWidth, card.offsetHeight);
+        ripple.style.cssText = `
+          width: ${size}px; height: ${size}px;
+          left: ${e.clientX - rect.left - size/2}px;
+          top:  ${e.clientY - rect.top  - size/2}px;
+        `;
+        card.appendChild(ripple);
+        setTimeout(() => ripple.remove(), 600);
+      });
+    });
+
+    /* ── TOAST ── */
+    const toastEl = document.getElementById('toast');
+    let toastTimer;
+    function showToast(msg, serviceName) {
+      toastEl.textContent = msg;
+      toastEl.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2400);
+      if (serviceName) {
+        const data = getAnalytics();
+        data.serviceClicks[serviceName] = (data.serviceClicks[serviceName] || 0) + 1;
+        saveAnalytics(data);
+      }
+    }
+
+    /* ── ANALYTICS ── */
+    const STORAGE_KEY = 'am_analytics';
+    function getAnalytics() {
+      try { const r = localStorage.getItem(STORAGE_KEY); return r ? JSON.parse(r) : { visits:[], serviceClicks:{}, whatsClicks:0 }; }
+      catch { return { visits:[], serviceClicks:{}, whatsClicks:0 }; }
+    }
+    function saveAnalytics(data) { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(data)); } catch{} }
+
+    // Registrar visita (uma por sessão)
+    if (!sessionStorage.getItem('am_visited')) {
+      sessionStorage.setItem('am_visited', '1');
+      const data = getAnalytics();
+      data.visits.push({ ts: Date.now(), date: new Date().toLocaleDateString('pt-BR'), mobile: /Mobi|Android/i.test(navigator.userAgent) });
+      if (data.visits.length > 500) data.visits = data.visits.slice(-500);
+      saveAnalytics(data);
+    }
+
+    // Rastrear cliques no WhatsApp
+    document.querySelectorAll('a[href*="wa.me"]').forEach(a => {
+      a.addEventListener('click', () => {
+        const data = getAnalytics();
+        data.whatsClicks = (data.whatsClicks || 0) + 1;
+        saveAnalytics(data);
+      });
+    });
+
+    /* ── PARTÍCULAS NO HERO ── */
+    const container = document.getElementById('particles');
+    function makeParticle() {
+      const p = document.createElement('div');
+      p.classList.add('particle');
+      const size = Math.random() * 4 + 2;
+      p.style.cssText = `
+        width:${size}px; height:${size}px;
+        left:${Math.random()*100}%;
+        bottom:0;
+        animation-duration:${Math.random()*4+4}s;
+        animation-delay:${Math.random()*4}s;
+        opacity:${Math.random()*0.5+0.2};
+      `;
+      container.appendChild(p);
+      setTimeout(() => p.remove(), 8000);
+    }
+    setInterval(makeParticle, 600);
+    for(let i=0;i<10;i++) setTimeout(makeParticle, i*200);
+  </script>
+
+</body>
+</html>
